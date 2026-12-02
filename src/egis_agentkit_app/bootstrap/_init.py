@@ -19,6 +19,7 @@ from fastapi.middleware import Middleware
 
 from .. import __version__
 from ..controller.base import native_user_id, register_exception_handlers
+from ._expert_assistant import provision_expert_assistant
 from ._router import router
 from ._skill_assistant import provision_skill_assistant
 
@@ -92,6 +93,9 @@ async def build_app(
     async def lifespan(application):
         async with kit.lifespan(native_lifespan(application)):
             await provision_skill_assistant(
+                services.users.storage, config, services.users.policies
+            )
+            await provision_expert_assistant(
                 services.users.storage, config, services.users.policies
             )
             yield
