@@ -7,6 +7,7 @@ from pydantic import ConfigDict, Field
 
 class ChatRequest(NativeChatRequest):
     model_config = ConfigDict(extra="forbid")
+    retry_reply_id: str | None = Field(default=None, min_length=1, max_length=255)
     replace_message_id: str | None = Field(default=None, min_length=1, max_length=255)
 
 

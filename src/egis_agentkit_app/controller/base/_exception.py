@@ -7,6 +7,7 @@ from egis_agentkit.errors import (
     AgentKitError,
     CollaborationSessionBusy,
     UploadNameConflict,
+    WorkspaceProbeError,
 )
 from egis_agentkit.middleware.http._request_logging import log_http_error
 from fastapi.exception_handlers import http_exception_handler
@@ -39,6 +40,20 @@ def register_exception_handlers(app):
         )
         _log(request, description, exc.status_code, exc)
         return JSONResponse({"detail": str(exc)}, status_code=exc.status_code)
+
+    @app.exception_handler(WorkspaceProbeError)
+    async def workspace_probe_error(request, exc):
+        _log(request, "Workspace probe failed", exc.status_code, exc)
+        return JSONResponse(
+            {
+                "detail": str(exc),
+                "code": "workspace_probe_failed",
+                "stage": exc.stage,
+                "reason": exc.reason,
+                "retryable": exc.retryable,
+            },
+            status_code=exc.status_code,
+        )
 
     @app.exception_handler(UploadNameConflict)
     async def upload_conflict(request, exc):
