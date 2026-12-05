@@ -1241,7 +1241,7 @@ wheels = [
 
 [[package]]
 name = "egis-agentkit-app"
-version = "1.0.3"
+version = "1.0.4"
 source = { editable = "." }
 dependencies = [
     { name = "egis-agentkit-framework", extra = ["cluster", "memory"] },
@@ -1258,7 +1258,7 @@ requires-dist = [
 
 [[package]]
 name = "egis-agentkit-framework"
-version = "1.0.3"
+version = "1.0.4"
 source = { editable = "../egis-agentkit-framework" }
 dependencies = [
     { name = "agentscope", extra = ["service", "storage-redis", "storage-sql"] },

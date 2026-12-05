@@ -60,6 +60,8 @@ async def build_app(
         extra_agent_tools=kit.tools,
         extra_agent_middlewares=kit.middlewares,
         custom_agent_cls=AgentKitAgent,
+        # 本轮调用由当前回复等待真实结果，避免后台占位响应提前触发最终回答。
+        tool_offload_timeout_secs=None,
         download_secret=download_secret,
         enable_scheduler=False,
         enable_channel_worker=False,
