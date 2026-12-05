@@ -2,8 +2,11 @@
 
 ## 1.0.4 — 2026-12-05
 
-- 组装对话运行时时关闭工具等待 10 秒后自动转入后台的行为，并行检索在原回复中等待工具返回。知识库请求继续使用其配置的超时。
-- 依赖 Framework 1.0.4，启用会话工具清单批量授权。
+- 并行工具调用在发起调用的回复中等待结果。慢检索超过 10 秒后继续等待，知识库请求沿用其配置超时。
+- 接入 Framework 1.0.4 的会话工具批量授权。恢复中断的聊天请求时进行去重，并保留工作区错误信息。
+- 支持通过对话创建专家，管理接口补充资源审核内容和会话记忆进度，适配 NAS 历史存储与 Redis 事件回放。
+
+[配套部署说明](https://github.com/lu2547/egis-agentkit-framework/blob/1.0.4/scripts/releases/1.0.4/README.md)
 
 ## 1.0.3 — 2026-11-23
 
@@ -14,3 +17,13 @@
 - CLI 仅保留 `serve`、`serve-files`、`provision-admin`；结构初始化和升级走部署 SQL。
 
 完整 [Release Notes](https://github.com/lu2547/egis-agentkit-framework/blob/1.0.3/scripts/releases/1.0.3/release-notes.md) 和 [SQL/部署说明](https://github.com/lu2547/egis-agentkit-framework/blob/1.0.3/scripts/releases/1.0.3/README.md)。
+
+## 1.0.1 — 2026-11-16
+
+- 应用版本与 Framework 1.0.1 对齐，启动过程使用 Framework 提供的中间件包。
+- 更新部署文档，说明企业环境初始化步骤。
+
+## 1.0.0 — 2026-11-16
+
+- 首次发布 AgentKit 应用服务，提供项目工作区、团队协作及资源管理 API。
+- 接入 Framework 启动流程，整理控制器，并支持使用 NAS 配置执行数据库升级。
