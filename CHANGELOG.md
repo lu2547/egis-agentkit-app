@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.5 — 2026-12-07
+
+- 将 API 和 Worker 的 Framework 最低版本升级至 1.0.5，接入定时任务的目录隔离和提醒调度修复。
+
+[配套部署说明](https://github.com/lu2547/egis-agentkit-framework/blob/1.0.5/scripts/releases/1.0.5/README.md)
+
 ## 1.0.4 — 2026-12-05
 
 - 并行工具调用在发起调用的回复中等待结果。慢检索超过 10 秒后继续等待，知识库请求沿用其配置超时。
